@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas - Snowflake Reveal Intro</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Playfair Display & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,600&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --night-bg: #16213e;
+      --pastel-ice: #d8f0ff;
+      --pastel-frost: #bce4ff;
+      --pastel-glacier: #99d3fb;
+      --pastel-cream: #f4fbff;
+      --text-ink: #1e3a5f;
+      --accent-rose: #ff6b8b;
+    }
+
+    html,
+    body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 45%, var(--pastel-cream) 0%, var(--pastel-ice) 42%, var(--pastel-frost) 78%, var(--pastel-glacier) 100%);
+      color: var(--text-ink);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.9s ease;
+    }
+
+    body.bg-ready {
+      background-color: #f6efe2;
+      background-image: url('./bg.jpg');
+      background-repeat: repeat;
+      background-size: 460px auto;
+      background-position: center top;
+    }
+
+    .font-calligraphy {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .merry-calligraphy-heading {
+      color: #133c59;
+      padding: 0.24em 0.38em;
+      display: inline-block;
+      line-height: 1.25;
+      overflow: visible;
+      text-shadow:
+        0 2px 0 rgba(255, 255, 255, 0.95),
+        0 6px 18px rgba(56, 189, 248, 0.35),
+        0 10px 26px rgba(19, 60, 89, 0.18);
+      animation: frostGlowPulse 3.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes frostGlowPulse {
+      0% {
+        color: #133c59;
+        text-shadow:
+          0 2px 0 rgba(255, 255, 255, 0.95),
+          0 4px 14px rgba(56, 189, 248, 0.28);
+      }
+
+      100% {
+        color: #1d567e;
+        text-shadow:
+          0 2px 0 rgba(255, 255, 255, 1),
+          0 6px 22px rgba(125, 211, 252, 0.65),
+          0 0 32px rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    .frost-flourish-line {
+      height: 1.5px;
+      width: 44px;
+      background: linear-gradient(90deg, transparent, rgba(30, 78, 121, 0.55), #ffffff, rgba(30, 78, 121, 0.55), transparent);
+      border-radius: 999px;
+    }
+
+    @keyframes sparkleFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0.45;
+      }
+
+      50% {
+        transform: translateY(-7px) scale(1.2);
+        opacity: 1;
+      }
+    }
+
+    .greeting-sparkle {
+      position: absolute;
+      color: #ffffff;
+      text-shadow: 0 0 10px #38bdf8, 0 0 18px #ffffff;
+      pointer-events: none;
+      animation: sparkleFloat 2.4s ease-in-out infinite;
+    }
+
+    /* FALLING SNOW LAYER */
+    #falling-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    #ufo-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .loopy-ufo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: clamp(76px, 14vw, 132px);
+      height: auto;
+      opacity: 0;
+      will-change: transform, opacity;
+      filter:
+        drop-shadow(0 10px 18px rgba(24, 39, 64, 0.22)) drop-shadow(0 0 14px rgba(125, 211, 252, 0.55));
+    }
+
+    .snowflake-drop {
+      position: fixed;
+      top: -24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e0f4ff 70%, rgba(255, 255, 255, 0) 100%);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+      will-change: transform, opacity;
+      animation: snowStraightFall var(--fall-dur, 8s) linear var(--fall-delay, 0s) infinite;
+    }
+
+    @keyframes snowStraightFall {
+      0% {
+        transform: translate3d(0, -24px, 0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: var(--snow-opacity, 0.85);
+      }
+
+      90% {
+        opacity: var(--snow-opacity, 0.85);
+      }
+
+      100% {
+        transform: translate3d(0, calc(100dvh + 32px), 0);
+        opacity: 0;
+      }
+    }
+
+    /* INTRO */
+    #intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 70%, #090d16 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #intro-overlay.intro-fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .night-star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: starBlink 2.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes starBlink {
+      0% {
+        opacity: 0.15;
+        transform: scale(0.85);
+      }
+
+      100% {
+        opacity: 0.85;
+        transform: scale(1.2);
+      }
+    }
+
+    #color-spread-circle {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 100vmax;
+      height: 100vmax;
+      border-radius: 50%;
+      transform: translate3d(-50%, -50%, 0) scale(0);
+      background: radial-gradient(circle at 50% 50%,
+          #f4fbff 0%,
+          #d8f0ff 45%,
+          #bce4ff 75%,
+          #99d3fb 100%);
+      box-shadow: 0 0 80px 30px rgba(216, 240, 255, 0.92), 0 0 140px 60px rgba(153, 211, 251, 0.78);
+      pointer-events: none;
+      z-index: 10;
+      will-change: transform, opacity;
+    }
+
+    #impact-ring {
+      position: absolute;
+      left: 50%;
+      top: calc(42dvh);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 32px #7dd3fc, inset 0 0 22px #ffffff;
+      transform: translate3d(-50%, -50%, 0) scale(0);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+      will-change: transform, opacity;
+    }
+
+    #hero-snowflake-wrap {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 110px;
+      height: 110px;
+      transform: translate3d(-50%, -150px, 0) rotate(0deg) scale(1);
+      z-index: 20;
+      pointer-events: none;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 18px rgba(163, 213, 247, 0.95)) drop-shadow(0 0 30px rgba(255, 255, 255, 0.85));
+    }
+
+    #intro-greeting {
+      position: absolute;
+      left: 50%;
+      top: calc(42dvh + 58px);
+      width: 100%;
+      max-width: 820px;
+      z-index: 30;
+      text-align: center;
+      transform: translate3d(-50%, 0, 0);
+      pointer-events: none;
+      padding: 0 1rem;
+      overflow: visible;
+      will-change: transform, opacity;
+    }
+
+    #intro-greeting-inner {
+      opacity: 0;
+      transform: translate3d(0, 22px, 0) scale(0.95);
+      filter: blur(8px);
+      will-change: transform, opacity, filter;
+      overflow: visible;
+    }
+
+    #intro-subtitle {
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      will-change: transform, opacity;
+    }
+
+    @keyframes icePulse {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 28px rgba(125, 211, 252, 0.65), 0 0 0 0 rgba(186, 230, 253, 0.55);
+      }
+
+      70% {
+        transform: scale(1.04);
+        box-shadow: 0 0 42px rgba(186, 230, 253, 0.9), 0 0 0 22px rgba(186, 230, 253, 0);
+      }
+
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 28px rgba(125, 211, 252, 0.65), 0 0 0 0 rgba(186, 230, 253, 0);
+      }
+    }
+
+    @keyframes slowSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .tap-icon-orb {
+      width: 84px;
+      height: 84px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), rgba(186, 230, 253, 0.45) 60%, rgba(125, 211, 252, 0.25) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: icePulse 2.1s ease-in-out infinite;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tap-flake-spin {
+      animation: slowSpin 9s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
+    }
+
+    /* MAIN SCENE */
+    #main-scene {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+      height: 100dvh;
+      max-height: 100dvh;
+      padding-top: clamp(68px, 11vh, 110px);
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    #main-scene.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scene-duo {
+      position: relative;
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      max-width: 100%;
+      max-height: 100%;
+    }
+
+    .tree-assembly {
+      position: relative;
+      width: clamp(220px, 54vw, 385px);
+      max-height: 100%;
+      flex-shrink: 0;
+      filter: drop-shadow(0 14px 22px rgba(35, 24, 15, 0.22));
+      z-index: 2;
+      padding-bottom: 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    #tree-img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: calc(100dvh - 165px);
+      height: auto;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+    }
+
+    #tree-bow-img {
+      position: absolute;
+      left: 48.3%;
+      top: 14%;
+      width: 14%;
+      height: auto;
+      transform: translate(-50%, 0);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .gifts-cluster {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 104%;
+      height: 36%;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .gift-item {
+      position: absolute;
+      bottom: 0;
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: 50% 92%;
+      transition: transform 0.28s cubic-bezier(0.22, 1.35, 0.36, 1), filter 0.25s ease;
+      filter: drop-shadow(0 8px 12px rgba(28, 18, 10, 0.28));
+    }
+
+    .gift-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .gift-item:hover {
+      transform: translateY(-6px) scale(1.06);
+      z-index: 10 !important;
+    }
+
+    .gift-1 {
+      left: 14%;
+      bottom: -13px;
+      width: 22%;
+      z-index: 6;
+    }
+
+    .gift-2 {
+      left: 49%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      width: 24%;
+      z-index: 5;
+    }
+
+    .gift-2:hover {
+      transform: translateX(-50%) translateY(-6px) scale(1.06);
+    }
+
+    .gift-3 {
+      right: 11%;
+      bottom: 10px;
+      width: 24%;
+      z-index: 6;
+    }
+
+    .snowman-container {
+      position: absolute;
+      left: calc(100% - 8px);
+      bottom: 8px;
+      width: clamp(78px, 17vw, 134px);
+      z-index: 5;
+      cursor: pointer;
+    }
+
+    #snowman-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform-origin: 50% 94%;
+      filter: drop-shadow(0 12px 18px rgba(35, 24, 15, 0.22));
+      animation: snowmanIdle 2.1s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    }
+
+    @keyframes snowmanIdle {
+
+      0%,
+      100% {
+        transform: rotate(0deg) translateY(0) scale(1, 1);
+      }
+
+      18% {
+        transform: rotate(-6.5deg) translateY(-4px) scale(0.98, 1.02);
+      }
+
+      36% {
+        transform: rotate(4.5deg) translateY(0) scale(1.02, 0.98);
+      }
+
+      52% {
+        transform: rotate(-2.5deg) translateY(-2px) scale(0.99, 1.01);
+      }
+
+      68% {
+        transform: rotate(5.5deg) translateY(-3px) scale(0.98, 1.02);
+      }
+
+      84% {
+        transform: rotate(-3deg) translateY(0) scale(1.01, 0.99);
+      }
+    }
+
+    #snowman-img.snowman-tap {
+      animation: snowmanTap 0.56s cubic-bezier(0.22, 1.28, 0.36, 1) forwards;
+    }
+
+    @keyframes snowmanTap {
+      0% {
+        transform: scale(1, 1) translateY(0) rotate(0deg);
+      }
+
+      20% {
+        transform: scale(1.13, 0.87) translateY(3px) rotate(-5deg);
+      }
+
+      48% {
+        transform: scale(0.92, 1.1) translateY(-18px) rotate(7deg);
+      }
+
+      74% {
+        transform: scale(1.04, 0.96) translateY(0) rotate(-3deg);
+      }
+
+      100% {
+        transform: scale(1, 1) translateY(0) rotate(0deg);
+      }
+    }
+
+    .snowman-caption {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: min(195px, 42vw);
+      font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #3258d8;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95), 0 0 12px rgba(224, 242, 254, 0.9);
+      font-size: clamp(14px, 3.2vw, 17px);
+      line-height: 1.32;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 25;
+    }
+
+    .snowman-caption.show {
+      opacity: 1;
+    }
+
+    .typed-char {
+      display: inline;
+      opacity: 0;
+      animation: charQuickFade 0.16s ease-out forwards;
+    }
+
+    @keyframes charQuickFade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 639px) {
+      .tree-assembly {
+        width: min(61vw, calc((100dvh - 56px) * 0.67));
+      }
+
+      .snowman-container {
+        left: calc(100% - 10px);
+        bottom: 10px;
+        width: clamp(72px, 19vw, 108px);
+      }
+
+      .scene-duo {
+        transform: translateX(-28px);
+      }
+
+      .snowman-caption {
+        max-width: 156px;
+        font-size: 13.5px;
+        line-height: 1.28;
+      }
+    }
+
+    /* LETTER MODAL (không làm mờ / không tối nền sau lưng) */
+    #letter-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #letter-modal.open {
+      display: flex;
+    }
+
+    #letter-modal.is-visible {
+      opacity: 1;
+    }
+
+    .letter-modal-frame {
+      position: relative;
+      width: min(92vw, 480px);
+      height: min(84dvh, 660px);
+      pointer-events: auto;
+      opacity: 0;
+      transform: translate3d(0, 28px, 0) scale(0.9);
+      filter: blur(6px);
+      transform-origin: 50% 62%;
+      transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease-out, filter 0.45s ease-out;
+    }
+
+    #letter-modal.is-visible .letter-modal-frame {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      filter: blur(0px);
+    }
+
+    #letter-modal.is-closing .letter-modal-frame {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.94);
+      filter: blur(4px);
+    }
+
+    #letter-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 20px;
+      background: transparent;
+      display: block;
+    }
+
+    #close-letter-btn {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: auto;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid rgba(52, 33, 19, 0.25);
+      background: rgba(255, 250, 242, 0.94);
+      color: #342113;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    #close-letter-btn:hover {
+      background: #ffffff;
+      transform: translateX(-2px) scale(1.06);
+    }
+
+    #close-letter-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* HEADER GARLAND */
+    #snow-garland-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 25;
+      pointer-events: none;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-100%);
+      transition: opacity 0.8s ease 0.2s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+
+    body.bg-ready #snow-garland-header {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #snow-garland-img {
+      display: block;
+      width: 100%;
+      max-width: 1750px;
+      height: clamp(58px, 10vh, 98px);
+      object-fit: cover;
+      object-position: center 22%;
+    }
+
+    @media (min-width: 1024px) {
+      #snow-garland-header {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================
+       CD MUSIC HOST (NHỎ GỌN, NHÚNG TRỰC TIẾP, GÓC DƯỚI PHẢI)
+    ========================================================== */
+    #cd-music-host {
+      position: fixed;
+      right: 12px;
+      bottom: 12px;
+      z-index: 35;
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.36);
+      transform-origin: 100% 100%;
+      filter: blur(4px);
+      pointer-events: none;
+      transition:
+        transform 0.52s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.38s ease-out,
+        filter 0.45s ease-out;
+      will-change: transform, opacity, filter;
+    }
+
+    body.bg-ready #cd-music-host.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(0.38);
+      filter: blur(0px);
+      pointer-events: auto;
+    }
+
+    #cd-music-host *,
+    #cd-music-host *::before,
+    #cd-music-host *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    #cd-music-host .cd-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    #cd-music-host .record-player {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      margin-right: 112px;
+      cursor: pointer;
+    }
+
+    #cd-music-host .album-cover {
+      position: relative;
+      z-index: 2;
+      width: 160px;
+      height: 160px;
+      background-color: #6b0f14;
+      background-image: radial-gradient(circle at 30% 30%, #8a161c 0%, #5a0b0f 100%);
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      color: #e6d5d5;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      text-transform: lowercase;
+      overflow: hidden;
+      border-radius: 6px;
+    }
+
+    #cd-music-host .album-cover span {
+      position: relative;
+      z-index: 2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 48%;
+    }
+
+    #cd-music-host .cover-center-img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -44%);
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+
+    #cd-music-host .vinyl-disc {
+      position: absolute;
+      z-index: 1;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      right: -80px;
+      object-fit: cover;
+      animation: cdSpin 4s linear infinite;
+      animation-play-state: paused;
+    }
+
+    #cd-music-host .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+
+    @keyframes cdSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Menu điều khiển nổi khi hover hoặc nhấn vào đĩa (bù scale cho dễ bấm) */
+    #cd-music-host .cd-popover {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 22px);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(34, 10, 14, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 224, 228, 0.25);
+      opacity: 0;
+      transform: translateY(14px) scale(1.45);
+      transform-origin: 100% 100%;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    #cd-music-host .cd-wrapper:hover .cd-popover,
+    #cd-music-host .cd-wrapper.menu-open .cd-popover {
+      opacity: 1;
+      transform: translateY(0) scale(1.65);
+      pointer-events: auto;
+    }
+
+    #cd-music-host .cd-action-btn {
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      color: #fff5f6;
+      background: rgba(138, 22, 28, 0.95);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+
+    #cd-music-host .cd-action-btn:hover {
+      background: #b11d26;
+    }
+
+    #cd-music-host .cd-action-btn:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 639px) {
+      #cd-music-host {
+        right: 8px;
+        bottom: 8px;
+      }
+
+      body.bg-ready #cd-music-host.is-visible {
+        transform: translate3d(0, 0, 0) scale(0.31);
+      }
+
+      #cd-music-host .cd-wrapper:hover .cd-popover,
+      #cd-music-host .cd-wrapper.menu-open .cd-popover {
+        transform: translateY(0) scale(1.9);
+      }
+    }
+  </style>
+</head>
+
+<body class="relative flex flex-col items-center justify-center">
+  <audio id="bg-music" loop preload="auto" playsinline></audio>
+
+  <div id="falling-layer" aria-hidden="true"></div>
+  <div id="ufo-layer" aria-hidden="true"></div>
+
+  <header id="snow-garland-header" aria-hidden="true">
+    <img id="snow-garland-img" src="./img/daytuyet.png" alt="" />
+  </header>
+
+  <div id="intro-overlay" role="dialog" aria-label="Christmas Snowflake Intro">
+    <div id="night-stars" class="absolute inset-0 pointer-events-none"></div>
+
+    <div id="tap-to-start-gate"
+      class="hidden absolute inset-0 z-50 flex items-center justify-center bg-slate-950/35 backdrop-blur-[2px] cursor-pointer">
+      <button id="tap-start-btn" type="button" aria-label="Start"
+        class="tap-icon-orb cursor-pointer focus:outline-none">
+        <span class="tap-flake-spin text-4xl leading-none select-none">❄️</span>
+      </button>
+    </div>
+
+    <div id="color-spread-circle" aria-hidden="true"></div>
+    <div id="impact-ring" aria-hidden="true"></div>
+
+    <div id="hero-snowflake-wrap" aria-hidden="true">
+      <svg viewBox="-120 -120 240 240" class="w-full h-full overflow-visible">
+        <defs>
+          <linearGradient id="iceFacetLight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#d8f0ff" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#a3d5f7" stop-opacity="0.72" />
+          </linearGradient>
+          <linearGradient id="iceFacetShade" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#bce4ff" stop-opacity="0.85" />
+            <stop offset="55%" stop-color="#7ec0ee" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="#5a9bd4" stop-opacity="0.65" />
+          </linearGradient>
+          <linearGradient id="icePrismCore" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stop-color="#8cc8f5" stop-opacity="0.78" />
+            <stop offset="50%" stop-color="#e3f4ff" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.98" />
+          </linearGradient>
+          <g id="crystal-arm">
+            <g transform="translate(0, -24) rotate(-56)">
+              <polygon points="0,0 -4.5,-3 -4.5,-16 0,-21 4.5,-16 4.5,-3" fill="url(#iceFacetLight)" stroke="#6baed6"
+                stroke-width="0.7" />
+              <polygon points="0,0 0,-21 4.5,-16 4.5,-3" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-19" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.9" />
+            </g>
+            <g transform="translate(0, -24) rotate(56)">
+              <polygon points="0,0 -4.5,-3 -4.5,-16 0,-21 4.5,-16 4.5,-3" fill="url(#iceFacetLight)" stroke="#6baed6"
+                stroke-width="0.7" />
+              <polygon points="0,0 0,-21 4.5,-16 4.5,-3" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-19" stroke="#ffffff" stroke-width="0.9" stroke-opacity="0.9" />
+            </g>
+            <g transform="translate(0, -39) rotate(-55)">
+              <polygon points="0,0 -5.8,-4 -5.8,-36 0,-43 5.8,-36 5.8,-4" fill="url(#iceFacetLight)" stroke="#5a9bd4"
+                stroke-width="0.75" />
+              <polygon points="0,0 0,-43 5.8,-36 5.8,-4" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-41" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.95" />
+            </g>
+            <g transform="translate(0, -39) rotate(55)">
+              <polygon points="0,0 -5.8,-4 -5.8,-36 0,-43 5.8,-36 5.8,-4" fill="url(#iceFacetLight)" stroke="#5a9bd4"
+                stroke-width="0.75" />
+              <polygon points="0,0 0,-43 5.8,-36 5.8,-4" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-41" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.95" />
+            </g>
+            <g transform="translate(0, -58) rotate(-54)">
+              <polygon points="0,0 -6.4,-4 -6.4,-32 0,-39 6.4,-32 6.4,-4" fill="url(#iceFacetLight)" stroke="#5a9bd4"
+                stroke-width="0.75" />
+              <polygon points="0,0 0,-39 6.4,-32 6.4,-4" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-37" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.95" />
+            </g>
+            <g transform="translate(0, -58) rotate(54)">
+              <polygon points="0,0 -6.4,-4 -6.4,-32 0,-39 6.4,-32 6.4,-4" fill="url(#iceFacetLight)" stroke="#5a9bd4"
+                stroke-width="0.75" />
+              <polygon points="0,0 0,-39 6.4,-32 6.4,-4" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-37" stroke="#ffffff" stroke-width="1.15" stroke-opacity="0.95" />
+            </g>
+            <g transform="translate(0, -78) rotate(-52)">
+              <polygon points="0,0 -4.8,-3 -4.8,-15 0,-20 4.8,-15 4.8,-3" fill="url(#iceFacetLight)" stroke="#6baed6"
+                stroke-width="0.7" />
+              <polygon points="0,0 0,-20 4.8,-15 4.8,-3" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-18" stroke="#ffffff" stroke-width="0.95" stroke-opacity="0.95" />
+            </g>
+            <g transform="translate(0, -78) rotate(52)">
+              <polygon points="0,0 -4.8,-3 -4.8,-15 0,-20 4.8,-15 4.8,-3" fill="url(#iceFacetLight)" stroke="#6baed6"
+                stroke-width="0.7" />
+              <polygon points="0,0 0,-20 4.8,-15 4.8,-3" fill="url(#iceFacetShade)" />
+              <line x1="0" y1="-2" x2="0" y2="-18" stroke="#ffffff" stroke-width="0.95" stroke-opacity="0.95" />
+            </g>
+            <polygon points="0,-6 -5.5,-14 -5.5,-86 -8.5,-93 0,-106 8.5,-93 5.5,-86 5.5,-14" fill="url(#icePrismCore)"
+              stroke="#5a9bd4" stroke-width="0.85" />
+            <polygon points="0,-6 0,-106 8.5,-93 5.5,-86 5.5,-14" fill="url(#iceFacetShade)" opacity="0.75" />
+            <line x1="0" y1="-7" x2="0" y2="-104" stroke="#ffffff" stroke-width="1.35" stroke-opacity="0.95" />
+          </g>
+        </defs>
+        <use href="#crystal-arm" transform="rotate(0)" />
+        <use href="#crystal-arm" transform="rotate(60)" />
+        <use href="#crystal-arm" transform="rotate(120)" />
+        <use href="#crystal-arm" transform="rotate(180)" />
+        <use href="#crystal-arm" transform="rotate(240)" />
+        <use href="#crystal-arm" transform="rotate(300)" />
+        <polygon points="0,-9 7.8,-4.5 7.8,4.5 0,9 -7.8,4.5 -7.8,-4.5" fill="url(#icePrismCore)" stroke="#5a9bd4"
+          stroke-width="0.9" />
+        <circle cx="0" cy="0" r="2.8" fill="#ffffff" stroke="#6baed6" stroke-width="0.8" />
+      </svg>
+    </div>
+
+    <div id="intro-greeting">
+      <span class="greeting-sparkle text-sm sm:text-base" style="top: 4px; left: 20%; animation-delay: 0.1s;">✦</span>
+      <span class="greeting-sparkle text-xs sm:text-sm" style="top: 14px; right: 19%; animation-delay: 0.6s;">✧</span>
+      <span class="greeting-sparkle text-sm sm:text-base"
+        style="bottom: 18px; left: 24%; animation-delay: 1.1s;">✧</span>
+      <span class="greeting-sparkle text-xs sm:text-sm"
+        style="bottom: 10px; right: 23%; animation-delay: 0.4s;">✦</span>
+
+      <div id="intro-greeting-inner">
+        <h1 id="intro-merry-title"
+          class="font-calligraphy merry-calligraphy-heading text-5xl sm:text-7xl md:text-[5.25rem] tracking-wide select-none">
+          Merry Christmas
+        </h1>
+        <div id="intro-subtitle" class="mt-0.5 flex items-center justify-center gap-3">
+          <span class="frost-flourish-line"></span>
+          <span class="text-sky-600 text-xs">❄</span>
+          <p class="font-serif-editorial italic text-sm sm:text-base tracking-[0.22em] text-sky-900/85 font-semibold">
+            Giáng sinh vui vẻ
+          </p>
+          <span class="text-sky-600 text-xs">❄</span>
+          <span class="frost-flourish-line"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-scene" class="visible relative z-20 w-full flex items-center justify-center px-4 py-3">
+    <div class="scene-duo">
+      <div class="tree-assembly">
+        <img id="tree-img" src="./img/caythong.png" alt="Cây thông Noel" />
+        <img id="tree-bow-img" src="./img/no.png" alt="Nơ trang trí" />
+
+        <div class="gifts-cluster" aria-label="Các hộp quà Giáng sinh">
+          <div id="gift-box-1" class="gift-item gift-1" role="button" tabindex="0" aria-label="Hộp quà thứ nhất">
+            <img src="./img/qua_1.png" alt="Hộp quà" />
+          </div>
+          <div id="gift-box-2" class="gift-item gift-2" role="button" tabindex="0" aria-label="Hộp quà thứ hai">
+            <img src="./img/qua_2.png" alt="Hộp quà" />
+          </div>
+          <div id="gift-box-3" class="gift-item gift-3" role="button" tabindex="0" aria-label="Hộp quà thứ ba">
+            <img src="./img/qua_3.png" alt="Hộp quà" />
+          </div>
+        </div>
+
+        <div id="snowman-wrapper" class="snowman-container" role="button" tabindex="0"
+          aria-label="Chạm vào người tuyết">
+          <div id="snowman-caption" class="snowman-caption" aria-live="polite">
+            <span id="snowman-text"></span>
+          </div>
+          <img id="snowman-img" src="./img/nguoituyet.png" alt="Người tuyết" />
+        </div>
+      </div>
+    </div>
+
+    <div id="letter-modal" aria-hidden="true">
+      <div class="letter-modal-frame">
+        <button type="button" id="close-letter-btn" aria-label="Thoát khỏi bức thư" title="Thoát">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="M11 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <iframe id="letter-iframe" title="Bức thư Giáng sinh"></iframe>
+      </div>
+    </div>
+  </main>
+
+  <div id="cd-music-host" aria-label="Đĩa nhạc Giáng sinh">
+    <div class="cd-wrapper" id="cd-wrapper">
+      <div class="cd-popover" id="cd-popover" role="menu">
+        <button type="button" class="cd-action-btn" id="cd-play-btn">Tạm dừng</button>
+        <button type="button" class="cd-action-btn" id="cd-skip-btn">Tua +10s</button>
+        <button type="button" class="cd-action-btn" id="cd-upload-btn">Tải nhạc</button>
+      </div>
+      <input type="file" id="cd-file-input" accept="audio/*" hidden />
+
+      <div class="record-player" id="cd-record-player" role="button" tabindex="0" aria-label="Mở tùy chọn đĩa nhạc">
+        <div class="album-cover">
+          <span>Loopy</span>
+          <span>Music</span>
+          <img src="./img/loppyM.png" alt="Loopy" class="cover-center-img" />
+        </div>
+        <img src="./img/dianhac.png" alt="Đĩa nhạc" class="vinyl-disc" id="vinyl" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* 0. FLOOD-FILL BLACK BACKGROUND REMOVAL */
+    function stripOuterBlackBackground(imgEl) {
+      if (!imgEl) return;
+      const process = () => {
+        try {
+          const w = imgEl.naturalWidth;
+          const h = imgEl.naturalHeight;
+          if (!w || !h) return;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const cctx = canvas.getContext('2d');
+          cctx.drawImage(imgEl, 0, 0);
+
+          const imgData = cctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+
+          const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h * w) - 1) * 4];
+          if (corners.some(idx => data[idx + 3] < 240)) return;
+
+          const total = w * h;
+          const visited = new Uint8Array(total);
+          const queue = new Int32Array(total);
+          let head = 0, tail = 0;
+
+          const isDarkBg = (idx) => {
+            const p = idx * 4;
+            return Math.max(data[p], data[p + 1], data[p + 2]) < 32;
+          };
+
+          for (let x = 0; x < w; x++) {
+            const top = x, bottom = (h - 1) * w + x;
+            if (!visited[top] && isDarkBg(top)) { visited[top] = 1; queue[tail++] = top; }
+            if (!visited[bottom] && isDarkBg(bottom)) { visited[bottom] = 1; queue[tail++] = bottom; }
+          }
+          for (let y = 0; y < h; y++) {
+            const left = y * w, right = y * w + (w - 1);
+            if (!visited[left] && isDarkBg(left)) { visited[left] = 1; queue[tail++] = left; }
+            if (!visited[right] && isDarkBg(right)) { visited[right] = 1; queue[tail++] = right; }
+          }
+
+          while (head < tail) {
+            const curr = queue[head++];
+            data[curr * 4 + 3] = 0;
+            const x = curr % w, y = (curr - x) / w;
+            if (x > 0 && !visited[curr - 1] && isDarkBg(curr - 1)) { visited[curr - 1] = 1; queue[tail++] = curr - 1; }
+            if (x < w - 1 && !visited[curr + 1] && isDarkBg(curr + 1)) { visited[curr + 1] = 1; queue[tail++] = curr + 1; }
+            if (y > 0 && !visited[curr - w] && isDarkBg(curr - w)) { visited[curr - w] = 1; queue[tail++] = curr - w; }
+            if (y < h - 1 && !visited[curr + w] && isDarkBg(curr + w)) { visited[curr + w] = 1; queue[tail++] = curr + w; }
+          }
+
+          cctx.putImageData(imgData, 0, 0);
+          imgEl.src = canvas.toDataURL('image/png');
+        } catch (e) { }
+      };
+
+      if (imgEl.complete && imgEl.naturalWidth > 0) process();
+      else imgEl.addEventListener('load', process, { once: true });
+    }
+
+    stripOuterBlackBackground(document.getElementById('tree-img'));
+    stripOuterBlackBackground(document.getElementById('tree-bow-img'));
+    stripOuterBlackBackground(document.getElementById('snowman-img'));
+
+    /* 0.5 SNOWFALL */
+    const fallingLayer = document.getElementById('falling-layer');
+
+    function initSnowfall(count = 46) {
+      if (!fallingLayer) return;
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('div');
+        flake.className = 'snowflake-drop';
+        const size = 3 + Math.random() * 5.5;
+        const duration = 6.5 + Math.random() * 7.5;
+        const delay = -(Math.random() * duration);
+        const opacity = 0.45 + Math.random() * 0.5;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.setProperty('--fall-dur', `${duration}s`);
+        flake.style.setProperty('--fall-delay', `${delay}s`);
+        flake.style.setProperty('--snow-opacity', opacity.toFixed(2));
+        frag.appendChild(flake);
+      }
+      fallingLayer.appendChild(frag);
+    }
+
+    const processedLoopyCache = new Map();
+
+    function getCleanLoopySrc(src, onReady) {
+      if (processedLoopyCache.has(src)) { onReady(processedLoopyCache.get(src)); return; }
+      const probe = new Image();
+      probe.onload = () => {
+        try {
+          const w = probe.naturalWidth, h = probe.naturalHeight;
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const cctx = canvas.getContext('2d');
+          cctx.drawImage(probe, 0, 0);
+          const imgData = cctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+          const corners = [0, (w - 1) * 4, ((h - 1) * w) * 4, ((h * w) - 1) * 4];
+          if (corners.some(idx => data[idx + 3] < 240)) {
+            processedLoopyCache.set(src, src); onReady(src); return;
+          }
+          const total = w * h;
+          const visited = new Uint8Array(total);
+          const queue = new Int32Array(total);
+          let head = 0, tail = 0;
+          const isDark = (idx) => { const p = idx * 4; return Math.max(data[p], data[p + 1], data[p + 2]) < 30; };
+          for (let x = 0; x < w; x++) {
+            const t = x, b = (h - 1) * w + x;
+            if (!visited[t] && isDark(t)) { visited[t] = 1; queue[tail++] = t; }
+            if (!visited[b] && isDark(b)) { visited[b] = 1; queue[tail++] = b; }
+          }
+          for (let y = 0; y < h; y++) {
+            const l = y * w, r = y * w + (w - 1);
+            if (!visited[l] && isDark(l)) { visited[l] = 1; queue[tail++] = l; }
+            if (!visited[r] && isDark(r)) { visited[r] = 1; queue[tail++] = r; }
+          }
+          while (head < tail) {
+            const curr = queue[head++];
+            data[curr * 4 + 3] = 0;
+            const x = curr % w, y = (curr - x) / w;
+            if (x > 0 && !visited[curr - 1] && isDark(curr - 1)) { visited[curr - 1] = 1; queue[tail++] = curr - 1; }
+            if (x < w - 1 && !visited[curr + 1] && isDark(curr + 1)) { visited[curr + 1] = 1; queue[tail++] = curr + 1; }
+            if (y > 0 && !visited[curr - w] && isDark(curr - w)) { visited[curr - w] = 1; queue[tail++] = curr - w; }
+            if (y < h - 1 && !visited[curr + w] && isDark(curr + w)) { visited[curr + w] = 1; queue[tail++] = curr + w; }
+          }
+          cctx.putImageData(imgData, 0, 0);
+          const cleanUrl = canvas.toDataURL('image/png');
+          processedLoopyCache.set(src, cleanUrl);
+          onReady(cleanUrl);
+        } catch (e) { processedLoopyCache.set(src, src); onReady(src); }
+      };
+      probe.onerror = () => onReady(src);
+      probe.src = src;
+    }
+
+    initSnowfall(46);
+
+    /* 0.7 LOOPY UFO */
+    const ufoLayer = document.getElementById('ufo-layer');
+    let isUfoFlying = false;
+
+    function spawnLoopyUfo(initialDelayMs = 0) {
+      if (!ufoLayer) return;
+      const scheduleNext = () => setTimeout(() => spawnLoopyUfo(0), 11000 + Math.random() * 13000);
+      setTimeout(() => {
+        if (isUfoFlying) { scheduleNext(); return; }
+        isUfoFlying = true;
+        const fromLeft = Math.random() < 0.5;
+        const img = document.createElement('img');
+        img.className = 'loopy-ufo';
+        img.alt = 'Loopy UFO';
+        const ufoWidth = Math.min(132, Math.max(76, window.innerWidth * 0.13));
+        const baseTop = Math.max(36, window.innerHeight * (0.09 + Math.random() * 0.16));
+        const bobAmplitude = 10 + Math.random() * 9;
+        const bobFreq = 2.4 + Math.random() * 1.1;
+        const flightDuration = 7200 + Math.random() * 3400;
+        const startX = fromLeft ? -ufoWidth - 40 : window.innerWidth + 40;
+        const endX = fromLeft ? window.innerWidth + 40 : -ufoWidth - 40;
+        const facingScaleX = fromLeft ? 1 : -1;
+
+        getCleanLoopySrc('./img/loppy_ufo.png', (cleanSrc) => {
+          img.src = cleanSrc;
+          ufoLayer.appendChild(img);
+          const startTime = performance.now();
+          function tickUfo(now) {
+            const progress = Math.min((now - startTime) / flightDuration, 1);
+            const easedX = progress < 0.5 ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+            const x = startX + (endX - startX) * easedX;
+            const bobY = Math.sin(progress * Math.PI * 2 * bobFreq) * bobAmplitude;
+            const pitchDeg = Math.cos(progress * Math.PI * 2 * bobFreq) * 5.5 * facingScaleX;
+            let opacity = 0.96;
+            if (progress < 0.08) opacity = (progress / 0.08) * 0.96;
+            else if (progress > 0.92) opacity = ((1 - progress) / 0.08) * 0.96;
+            img.style.opacity = opacity.toFixed(3);
+            img.style.transform = `translate3d(${x.toFixed(1)}px, ${(baseTop + bobY).toFixed(1)}px, 0) scaleX(${facingScaleX}) rotate(${pitchDeg.toFixed(2)}deg)`;
+            if (progress < 1) requestAnimationFrame(tickUfo);
+            else { img.remove(); isUfoFlying = false; }
+          }
+          requestAnimationFrame(tickUfo);
+        });
+        scheduleNext();
+      }, initialDelayMs);
+    }
+
+    spawnLoopyUfo(4800 + Math.random() * 3500);
+
+    /* 1. SNOWMAN */
+    const snowmanWrapper = document.getElementById('snowman-wrapper');
+    const snowmanImg = document.getElementById('snowman-img');
+    const snowmanCaption = document.getElementById('snowman-caption');
+    const snowmanText = document.getElementById('snowman-text');
+    const snowmanWishes = [
+      'Giáng sinh an lành!',
+      'Mãi đáng yêu nhé em bé',
+      'Noel thật ấm áp nha',
+      'Có điều bất ngờ dưới gốc thông đó nha',
+      'Luôn luôn mỉm cười nhé'
+    ];
+    let lastWishIndex = -1, typingRafId = null, hideCaptionTimeout = null;
+
+    snowmanImg.addEventListener('animationend', (e) => {
+      if (e.animationName === 'snowmanTap') snowmanImg.classList.remove('snowman-tap');
+    });
+
+    function triggerSnowmanSpeech() {
+      snowmanImg.classList.remove('snowman-tap');
+      void snowmanImg.offsetWidth;
+      snowmanImg.classList.add('snowman-tap');
+      let randomIndex;
+      do { randomIndex = Math.floor(Math.random() * snowmanWishes.length); }
+      while (randomIndex === lastWishIndex && snowmanWishes.length > 1);
+      lastWishIndex = randomIndex;
+      const message = snowmanWishes[randomIndex];
+      if (typingRafId) cancelAnimationFrame(typingRafId);
+      if (hideCaptionTimeout) clearTimeout(hideCaptionTimeout);
+      snowmanText.innerHTML = '';
+      snowmanCaption.classList.add('show');
+      const chars = Array.from(message);
+      let charIndex = 0, lastTime = 0;
+      function revealNextChar(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const elapsed = timestamp - lastTime;
+        if (elapsed >= 16 && charIndex < chars.length) {
+          const steps = Math.min(Math.floor(elapsed / 16), chars.length - charIndex);
+          for (let s = 0; s < steps; s++) {
+            const ch = chars[charIndex];
+            if (ch === ' ') snowmanText.appendChild(document.createTextNode(' '));
+            else {
+              const span = document.createElement('span');
+              span.className = 'typed-char';
+              span.textContent = ch;
+              snowmanText.appendChild(span);
+            }
+            charIndex++;
+          }
+          lastTime = timestamp;
+        }
+        if (charIndex < chars.length) typingRafId = requestAnimationFrame(revealNextChar);
+        else typingRafId = null;
+      }
+      typingRafId = requestAnimationFrame(revealNextChar);
+      hideCaptionTimeout = setTimeout(() => snowmanCaption.classList.remove('show'), 5000);
+    }
+
+    snowmanWrapper.addEventListener('click', (e) => { e.stopPropagation(); triggerSnowmanSpeech(); });
+    snowmanWrapper.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerSnowmanSpeech(); }
+    });
+
+    /* 2. NIGHT STARS */
+    const starsContainer = document.getElementById('night-stars');
+    if (starsContainer) {
+      for (let i = 0; i < 36; i++) {
+        const star = document.createElement('div');
+        star.className = 'night-star';
+        const size = Math.random() * 3 + 1.5;
+        star.style.width = `${size}px`; star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}%`; star.style.top = `${Math.random() * 100}%`;
+        star.style.animationDelay = `${Math.random() * 2.5}s`;
+        starsContainer.appendChild(star);
+      }
+    }
+
+    /* 3. AUDIO & CD SYNC CONTROLLER (LUÔN PHÁT TỪ ĐẦU KHI LOAD LẠI) */
+    const bgMusic = document.getElementById('bg-music');
+    const vinyl = document.getElementById('vinyl');
+    const cdHost = document.getElementById('cd-music-host');
+    const cdWrapper = document.getElementById('cd-wrapper');
+    const cdRecordPlayer = document.getElementById('cd-record-player');
+    const cdPlayBtn = document.getElementById('cd-play-btn');
+    const cdSkipBtn = document.getElementById('cd-skip-btn');
+    const cdUploadBtn = document.getElementById('cd-upload-btn');
+    const cdFileInput = document.getElementById('cd-file-input');
+
+    let uploadedObjectUrl = null;
+
+    sessionStorage.removeItem('xmas_music_time');
+    sessionStorage.removeItem('xmas_music_title');
+    sessionStorage.removeItem('xmas_music_paused');
+
+    bgMusic.src = encodeURI('./music/xmas suy Kai Đinh ft.SIVAN hngle OFFICIAL MV.mp3');
+    bgMusic.currentTime = 0;
+    bgMusic.load();
+
+    function syncMusicSyncUI() {
+      const isPlaying = !bgMusic.paused;
+      if (vinyl) vinyl.classList.toggle('playing', isPlaying);
+      if (cdPlayBtn) cdPlayBtn.textContent = isPlaying ? 'Tạm dừng' : 'Phát tiếp';
+    }
+
+    function playAudioSafely(resetTime = false) {
+      if (!bgMusic) return Promise.resolve(false);
+      try {
+        if (resetTime) bgMusic.currentTime = 0;
+        const res = bgMusic.play();
+        if (res && typeof res.then === 'function') {
+          return res.then(() => { syncMusicSyncUI(); return true; }).catch(() => { syncMusicSyncUI(); return false; });
+        }
+      } catch (err) { }
+      syncMusicSyncUI();
+      return Promise.resolve(false);
+    }
+
+    bgMusic.addEventListener('play', syncMusicSyncUI);
+    bgMusic.addEventListener('pause', syncMusicSyncUI);
+
+    if (cdRecordPlayer && cdWrapper) {
+      cdRecordPlayer.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cdWrapper.classList.toggle('menu-open');
+      });
+      cdRecordPlayer.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          cdWrapper.classList.toggle('menu-open');
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!cdWrapper.contains(e.target)) cdWrapper.classList.remove('menu-open');
+      });
+    }
+
+    if (cdPlayBtn) {
+      cdPlayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (bgMusic.paused) playAudioSafely(false);
+        else { bgMusic.pause(); syncMusicSyncUI(); }
+      });
+    }
+
+    if (cdSkipBtn) {
+      cdSkipBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const duration = Number.isFinite(bgMusic.duration) ? bgMusic.duration : Infinity;
+        bgMusic.currentTime = Math.min((bgMusic.currentTime || 0) + 10, Math.max(0, duration - 0.5));
+        if (bgMusic.paused) playAudioSafely(false);
+        syncMusicSyncUI();
+      });
+    }
+
+    if (cdUploadBtn && cdFileInput) {
+      cdUploadBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        cdFileInput.click();
+      });
+
+      cdFileInput.addEventListener('change', () => {
+        const file = cdFileInput.files && cdFileInput.files[0];
+        if (!file) return;
+        if (uploadedObjectUrl) URL.revokeObjectURL(uploadedObjectUrl);
+        uploadedObjectUrl = URL.createObjectURL(file);
+        bgMusic.src = uploadedObjectUrl;
+        bgMusic.currentTime = 0;
+
+        bgMusic.load();
+        playAudioSafely(true);
+      });
+    }
+
+    window.addEventListener('beforeunload', () => {
+      sessionStorage.removeItem('xmas_music_time');
+      sessionStorage.removeItem('xmas_music_title');
+      sessionStorage.removeItem('xmas_music_paused');
+    });
+
+    /* 4. INTRO CONTROLLER */
+    const INTRO_DURATION = 5000;
+    const introOverlay = document.getElementById('intro-overlay');
+    const heroSnowflake = document.getElementById('hero-snowflake-wrap');
+    const impactRing = document.getElementById('impact-ring');
+    const colorSpreadCircle = document.getElementById('color-spread-circle');
+    const introGreeting = document.getElementById('intro-greeting');
+    const introGreetingInner = document.getElementById('intro-greeting-inner');
+    const introSubtitle = document.getElementById('intro-subtitle');
+    const mainScene = document.getElementById('main-scene');
+    const tapGate = document.getElementById('tap-to-start-gate');
+    const tapStartBtn = document.getElementById('tap-start-btn');
+
+    let introTimeout = null, isIntroFinished = false, activeAnimations = [];
+
+    function cancelActiveAnimations() {
+      activeAnimations.forEach((anim) => { try { anim.cancel(); } catch (e) { } });
+      activeAnimations = [];
+    }
+
+    function startIntro() {
+      if (!introOverlay) return;
+      isIntroFinished = false;
+      if (introTimeout) clearTimeout(introTimeout);
+      cancelActiveAnimations();
+
+      document.body.classList.remove('bg-ready');
+      if (cdHost) cdHost.classList.remove('is-visible');
+      if (bgMusic.paused) playAudioSafely(true);
+
+      mainScene.classList.remove('visible');
+      introOverlay.classList.remove('intro-fade-out');
+      introOverlay.style.display = 'flex';
+      introOverlay.style.opacity = '1';
+      introGreeting.style.opacity = '1';
+
+      const targetCenterY = 'calc(42dvh - 55px)';
+
+      const flakeAnim = heroSnowflake.animate([
+        { offset: 0, opacity: 1, transform: 'translate3d(-50%, -150px, 0) rotate(0deg) scale(1)', easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+        { offset: 0.44, opacity: 1, transform: `translate3d(-50%, ${targetCenterY}, 0) rotate(180deg) scale(1)`, easing: 'ease-in-out' },
+        { offset: 0.86, opacity: 1, transform: `translate3d(-50%, ${targetCenterY}, 0) rotate(215deg) scale(1.03)`, easing: 'ease-out' },
+        { offset: 1, opacity: 0, transform: `translate3d(-50%, ${targetCenterY}, 0) rotate(235deg) scale(1)` }
+      ], { duration: INTRO_DURATION, fill: 'forwards' });
+
+      const ringAnim = impactRing.animate([
+        { opacity: 0.95, transform: 'translate3d(-50%, -50%, 0) scale(0.35)' },
+        { opacity: 0, transform: 'translate3d(-50%, -50%, 0) scale(4.2)' }
+      ], { delay: 2150, duration: 1350, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+
+      const spreadAnim = colorSpreadCircle.animate([
+        { transform: 'translate3d(-50%, -50%, 0) scale(0)' },
+        { transform: 'translate3d(-50%, -50%, 0) scale(2.3)' }
+      ], { delay: 2100, duration: 1800, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'forwards' });
+
+      const titleRevealAnim = introGreetingInner.animate([
+        { opacity: 0, transform: 'translate3d(0, 22px, 0) scale(0.95)', filter: 'blur(8px)' },
+        { opacity: 1, transform: 'translate3d(0, 0px, 0) scale(1)', filter: 'blur(0px)' }
+      ], { delay: 2600, duration: 1100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+
+      const subtitleAnim = introSubtitle.animate([
+        { opacity: 0, transform: 'translate3d(0, 12px, 0)' },
+        { opacity: 1, transform: 'translate3d(0, 0px, 0)' }
+      ], { delay: 2950, duration: 850, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+
+      const greetingFadeAnim = introGreeting.animate([
+        { opacity: 1, transform: 'translate3d(-50%, 0px, 0) scale(1)' },
+        { opacity: 0, transform: 'translate3d(-50%, -6px, 0) scale(0.99)' }
+      ], { delay: 4300, duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
+
+      activeAnimations = [flakeAnim, ringAnim, spreadAnim, titleRevealAnim, subtitleAnim, greetingFadeAnim];
+      introTimeout = setTimeout(finishIntro, 4300);
+    }
+
+    function finishIntro() {
+      if (isIntroFinished) return;
+      isIntroFinished = true;
+      if (introTimeout) clearTimeout(introTimeout);
+
+      if (bgMusic.paused) playAudioSafely(false);
+      syncMusicSyncUI();
+
+      document.body.classList.add('bg-ready');
+      mainScene.classList.add('visible');
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (cdHost) cdHost.classList.add('is-visible');
+      }));
+
+      if (introOverlay) {
+        introOverlay.classList.add('intro-fade-out');
+        setTimeout(() => {
+          if (isIntroFinished && introOverlay) {
+            introOverlay.style.display = 'none';
+            cancelActiveAnimations();
+          }
+        }, 720);
+      }
+    }
+
+    function bindMobileUnlockFallback() {
+      if (!tapGate || !tapStartBtn) return;
+      let unlocked = false;
+      const triggerStart = (e) => {
+        if (unlocked) return;
+        unlocked = true;
+        if (e) e.preventDefault();
+        tapGate.classList.add('hidden');
+        document.removeEventListener('click', triggerStart, true);
+        document.removeEventListener('touchend', triggerStart, true);
+        playAudioSafely(true);
+        startIntro();
+      };
+      tapStartBtn.addEventListener('click', triggerStart);
+      tapStartBtn.addEventListener('touchend', triggerStart, { passive: false });
+      tapGate.addEventListener('click', triggerStart);
+      tapGate.addEventListener('touchend', triggerStart, { passive: false });
+      document.addEventListener('click', triggerStart, { capture: true, once: true });
+      document.addEventListener('touchend', triggerStart, { capture: true, once: true, passive: false });
+    }
+
+    function bootExperience() {
+      if (!introOverlay) {
+        document.body.classList.add('bg-ready');
+        mainScene.classList.add('visible');
+        if (cdHost) cdHost.classList.add('is-visible');
+        return;
+      }
+      playAudioSafely(true).then((startedImmediately) => {
+        if (startedImmediately) startIntro();
+        else if (tapGate) { tapGate.classList.remove('hidden'); bindMobileUnlockFallback(); }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', bootExperience);
+
+    /* GIFTS & LETTER MODAL */
+    const giftBox1 = document.getElementById('gift-box-1');
+    if (giftBox1) {
+      const openPhotobooth = () => {
+        if (bgMusic) {
+          sessionStorage.setItem('xmas_music_time', String(bgMusic.currentTime || 0));
+          sessionStorage.setItem('xmas_music_paused', String(bgMusic.paused));
+        }
+        window.location.href = './Photobooth.html';
+      };
+      giftBox1.addEventListener('click', (e) => { e.stopPropagation(); openPhotobooth(); });
+      giftBox1.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPhotobooth(); }
+      });
+    }
+
+    const giftBox2 = document.getElementById('gift-box-2');
+    const letterModal = document.getElementById('letter-modal');
+    const letterIframe = document.getElementById('letter-iframe');
+    const closeLetterBtn = document.getElementById('close-letter-btn');
+
+    if (giftBox2 && letterModal && letterIframe) {
+      let closeTimer = null, isClosing = false;
+      const openLetter = () => {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+        isClosing = false;
+        letterIframe.src = './Letter.html';
+        letterModal.classList.remove('is-closing', 'is-visible');
+        letterModal.classList.add('open');
+        letterModal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => requestAnimationFrame(() => letterModal.classList.add('is-visible')));
+      };
+      const closeLetter = () => {
+        if (isClosing || !letterModal.classList.contains('open')) return;
+        isClosing = true;
+        letterModal.classList.remove('is-visible');
+        letterModal.classList.add('is-closing');
+        letterModal.setAttribute('aria-hidden', 'true');
+        closeTimer = setTimeout(() => {
+          letterModal.classList.remove('open', 'is-closing');
+          letterIframe.src = 'about:blank';
+          isClosing = false; closeTimer = null;
+        }, 360);
+      };
+      giftBox2.addEventListener('click', (e) => { e.stopPropagation(); openLetter(); });
+      giftBox2.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); } });
+      if (closeLetterBtn) {
+        closeLetterBtn.addEventListener('click', (e) => { e.stopPropagation(); closeLetter(); });
+      }
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && letterModal.classList.contains('open')) closeLetter(); });
+      window.addEventListener('message', (e) => { if (e.data === 'close-letter-modal') closeLetter(); });
+    }
+    const giftBox3 = document.getElementById('gift-box-3');
+    if (giftBox3) {
+      const openTree3D = () => {
+        if (bgMusic) {
+          sessionStorage.setItem('xmas_music_time', String(bgMusic.currentTime || 0));
+          sessionStorage.setItem('xmas_music_paused', String(bgMusic.paused));
+        }
+        window.location.href = './tree3D.html';
+      };
+      giftBox3.addEventListener('click', (e) => { e.stopPropagation(); openTree3D(); });
+      giftBox3.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTree3D(); }
+      });
+    }
+  </script>
+</body>
+
+</html>

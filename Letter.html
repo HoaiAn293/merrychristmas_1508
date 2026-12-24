@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bức Thư</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: transparent;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .scroll-stage {
+      position: relative;
+      width: min(94vw, 560px);
+      aspect-ratio: 4 / 5.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .paper-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .paper-layer.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .paper-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .letter-text-layer {
+      position: absolute;
+      top: 14%;
+      left: 14%;
+      right: 14%;
+      bottom: 13%;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .letter-text-layer.visible {
+      opacity: 1;
+    }
+
+    .letter-content {
+      width: 100%;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(0.76rem, 2.55vw, 1.12rem);
+      line-height: 1.36;
+      color: #342113;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      transform-origin: top left;
+    }
+
+    .pen-anchor {
+      display: inline-block;
+      width: 0;
+      height: 1em;
+      vertical-align: baseline;
+    }
+
+    .pen-wrapper {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: clamp(92px, 18vw, 152px);
+      height: clamp(92px, 18vw, 152px);
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      transform-origin: 42% 96%;
+      transition: opacity 0.45s ease;
+      will-change: transform, opacity;
+      filter: drop-shadow(5px 10px 8px rgba(0, 0, 0, 0.38));
+    }
+
+    .pen-wrapper.visible {
+      opacity: 1;
+    }
+
+    .pen-wrapper.smooth-move {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+
+    .pen-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scrollStage" class="scroll-stage">
+    <div id="stage-1" class="paper-layer active">
+      <img src="./img/paper_1.png" alt="paper_1" />
+    </div>
+
+    <div id="stage-2" class="paper-layer">
+      <img src="./img/paper_2.png" alt="paper_2" />
+    </div>
+
+    <div id="stage-3" class="paper-layer">
+      <img src="./img/paper_3.png" alt="paper_3" />
+    </div>
+
+    <div id="stage-4" class="paper-layer">
+      <img src="./img/paper.png" alt="paper" />
+    </div>
+
+    <div id="letterTextLayer" class="letter-text-layer">
+      <div id="letterContent" class="letter-content"><span id="typedText"></span><span id="penAnchor" class="pen-anchor"></span></div>
+    </div>
+
+    <div id="penWrapper" class="pen-wrapper">
+      <img src="./img/pen.png" alt="pen" />
+    </div>
+  </div>
+
+  <script>
+    const LETTER_TEXT = `24/12/2026
+Gửi Nguyễn Bảo Hân,
+
+Cám ơn vì đã trở lại, giáng sinh thật an lành ấm áp nha! Em luôn luôn xinh đẹp. Vì gặp em mà anh cười nhiều đến vậy anh quý nó lắm.
+
+Mình đi chơi với nhau. Đi ăn, cùng nói những điều ngốc nghếch. Nó vô tri nhưng nó thật. Anh yêu mấy cảm giác này quá, được nằm cạnh em và nói hết những gì trong lòng suy nghĩ.
+
+Mong rằng em sẽ thích món quà nhỏ này. Cám ơn em đã đọc hết, em bé ngủ ngoan nha! Giáng sinh vui vẻ an lành.
+
+Ân`;
+
+    const PEN_TIP_X_RATIO = 0.42;
+    const PEN_TIP_Y_RATIO = 0.96;
+
+    const scrollStage = document.getElementById('scrollStage');
+    const stages = [
+      document.getElementById('stage-1'),
+      document.getElementById('stage-2'),
+      document.getElementById('stage-3'),
+      document.getElementById('stage-4')
+    ];
+    const letterTextLayer = document.getElementById('letterTextLayer');
+    const letterContent = document.getElementById('letterContent');
+    const typedTextEl = document.getElementById('typedText');
+    const penAnchor = document.getElementById('penAnchor');
+    const penWrapper = document.getElementById('penWrapper');
+
+    let wobblePhase = 0;
+
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function showStage(index) {
+      stages.forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+    }
+
+    function fitTextToFrame() {
+      letterContent.style.transform = 'scale(1)';
+      const layerHeight = letterTextLayer.clientHeight;
+      const contentHeight = letterContent.scrollHeight;
+
+      if (contentHeight > layerHeight && layerHeight > 0) {
+        const scale = Math.max(0.72, layerHeight / contentHeight);
+        letterContent.style.transform = `scale(${scale})`;
+        letterContent.style.width = `${100 / scale}%`;
+      } else {
+        letterContent.style.width = '100%';
+      }
+    }
+
+    function positionPenAtAnchor(addWobble = false) {
+      const stageRect = scrollStage.getBoundingClientRect();
+      const anchorRect = penAnchor.getBoundingClientRect();
+      const penW = penWrapper.offsetWidth || 120;
+      const penH = penWrapper.offsetHeight || 120;
+
+      const x = (anchorRect.left - stageRect.left) - penW * PEN_TIP_X_RATIO;
+      const y = (anchorRect.bottom - stageRect.top) - penH * PEN_TIP_Y_RATIO;
+
+      let wobbleX = 0;
+      let wobbleY = 0;
+      let wobbleRot = 0;
+
+      if (addWobble) {
+        wobblePhase += 1.6;
+        wobbleX = Math.sin(wobblePhase) * 1.4;
+        wobbleY = Math.cos(wobblePhase * 1.3) * 2.1;
+        wobbleRot = Math.sin(wobblePhase) * 2.4;
+      }
+
+      penWrapper.style.transform = `translate3d(${x + wobbleX}px, ${y + wobbleY}px, 0) rotate(${wobbleRot}deg)`;
+    }
+
+    async function startSequence() {
+      typedTextEl.textContent = '';
+      letterContent.style.transform = 'scale(1)';
+      letterContent.style.width = '100%';
+      letterTextLayer.classList.remove('visible');
+      penWrapper.classList.remove('visible', 'smooth-move');
+
+      showStage(0);
+      await sleep(800);
+      showStage(1);
+      await sleep(700);
+      showStage(2);
+      await sleep(700);
+      showStage(3);
+      await sleep(550);
+
+      letterTextLayer.classList.add('visible');
+      fitTextToFrame();
+      positionPenAtAnchor(false);
+      penWrapper.classList.add('visible');
+      await sleep(250);
+
+      for (let i = 0; i < LETTER_TEXT.length; i++) {
+        const char = LETTER_TEXT[i];
+        typedTextEl.textContent += char;
+        fitTextToFrame();
+        positionPenAtAnchor(char !== ' ' && char !== '\n');
+
+        let delay = 26;
+        if (char === '\n') delay = 110;
+        else if (char === ',' || char === ';') delay = 70;
+        else if (char === '.' || char === '!' || char === '?') delay = 105;
+
+        await sleep(delay);
+      }
+
+      // Đặt bút gọn ở góc phải dưới để không đè chữ ký "Ân"
+      penWrapper.classList.add('smooth-move');
+      const stageRect = scrollStage.getBoundingClientRect();
+      const penW = penWrapper.offsetWidth || 110;
+      const penH = penWrapper.offsetHeight || 110;
+
+      const restX = stageRect.width * 0.84 - penW * PEN_TIP_X_RATIO;
+      const restY = stageRect.height * 0.88 - penH * PEN_TIP_Y_RATIO;
+
+      penWrapper.style.transform = `translate3d(${restX}px, ${restY}px, 0) rotate(16deg)`;
+    }
+
+    window.addEventListener('resize', () => {
+      fitTextToFrame();
+      if (penWrapper.classList.contains('visible')) {
+        positionPenAtAnchor(false);
+      }
+    });
+
+    window.addEventListener('load', startSequence);
+  </script>
+</body>
+
+</html>
