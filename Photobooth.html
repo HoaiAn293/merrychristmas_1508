@@ -902,13 +902,39 @@
 
         const CARD_TEMPLATES = [
             { id: 'white', src: null, fallbackBg: '#FFFFFF', dotColor: 'transparent', defaultColorId: 'wine-blush', slotBg: '#F4ECEE', isPlainWhite: true },
+            {
+                id: 'nenPB0', src: './img/nenPB0.jpg', defaultColorId: 'cocoa-poem', slotBg: '#F4ECEE',
+                modes: ['single'],
+                frame: {
+                    w: 1042, h: 960, outW: 724, boxW: '74%', maxW: 580,
+                    caption: [744, 66], date: [800, 26],
+                    holes: [{ x: 185, y: 166, w: 672, h: 521 }]
+                }
+            },
+            {
+                id: 'nenPBX4', src: './img/nenPBX4.jpg', defaultColorId: 'cocoa-poem', slotBg: '#F4ECEE',
+                modes: ['strip'],
+                frame: {
+                    w: 512, h: 2048, outW: 724, maxH: '628px', maxW: 340,
+                    caption: [1878, 40], date: [2030, 17],
+                    holes: [167, 602, 1036, 1470].map(y => ({ x: 53, y, w: 406, h: 382 }))
+                }
+            },
+            {
+                id: 'nenPB2x2', src: './img/nenPB2x2.jpg', defaultColorId: 'cocoa-poem', slotBg: '#F4ECEE',
+                modes: ['grid'],
+                frame: {
+                    w: 864, h: 1152, outW: 1296, boxW: '69%', maxW: 520,
+                    caption: [1027, 44], date: [1134, 20],
+                    holes: [[133, 152], [448, 152], [133, 596], [448, 596]].map(([x, y]) => ({ x, y, w: 283, h: 409 }))
+                }
+            },
             { id: 'nenPB1', src: './img/nenPB1.jpg', defaultColorId: 'cloud-ivory', slotBg: 'rgba(255, 255, 255, 0.16)' },
             { id: 'nenPB2', src: './img/nenPB2.jpg', defaultColorId: 'cloud-ivory', slotBg: 'rgba(255, 255, 255, 0.14)' },
-            { id: 'nenPB3', src: './img/nenPB3.jpg', defaultColorId: 'wine-blush', slotBg: 'rgba(255, 255, 255, 0.5)' },
             { id: 'nenPB5', src: './img/nenPB5.jpg', defaultColorId: 'cloud-ivory', slotBg: 'rgba(255, 255, 255, 0.15)' },
             { id: 'nenPB6', src: './img/nenPB6.jpg', defaultColorId: 'cocoa-poem', slotBg: 'rgba(255, 255, 255, 0.55)' },
             { id: 'nenPB7', src: './img/nenPB7.jpg', defaultColorId: 'cocoa-poem', slotBg: 'rgba(255, 255, 255, 0.55)' },
-            { id: 'nenPB9', src: './img/nenPB9.jpg', defaultColorId: 'cocoa-poem', slotBg: 'rgba(255, 255, 255, 0.55)' }
+            { id: 'nenPB9', src: './img/nenPB9.jpg', defaultColorId: 'cocoa-poem', slotBg: 'rgba(255, 255, 255, 0.55)' },
         ];
 
         const templateImageCache = {};
@@ -1451,12 +1477,23 @@
                 </button>
             `).join('');
         }
+        function isTemplateAllowedForMode(tpl, mode = state.layoutMode) {
+            if (!tpl) return false;
+            if (!Array.isArray(tpl.modes) || tpl.modes.length === 0) return true;
+            return tpl.modes.includes(mode);
+        }
+
+        function getAvailableCardTemplates(mode = state.layoutMode) {
+            return CARD_TEMPLATES.filter(tpl => isTemplateAllowedForMode(tpl, mode));
+        }
 
         function renderCardTemplatesGrid() {
             const grid = document.getElementById('cardTemplatesGrid');
             if (!grid) return;
 
-            grid.innerHTML = CARD_TEMPLATES.map(tpl => {
+            const visibleTemplates = getAvailableCardTemplates(state.layoutMode);
+
+            grid.innerHTML = visibleTemplates.map(tpl => {
                 const isSelected = state.cardTemplateId === tpl.id;
                 const displaySrc = resolvedSrcCache[tpl.id] || tpl.src;
 
@@ -1470,19 +1507,19 @@
                 }
 
                 return `
-                    <button type="button" onclick="selectCardTemplate('${tpl.id}')"
-                        class="relative aspect-[3/4] w-full rounded-xl overflow-hidden border transition-all duration-150 cursor-pointer bg-white/70 ${isSelected
+            <button type="button" onclick="selectCardTemplate('${tpl.id}')"
+                class="relative aspect-[3/4] w-full rounded-xl overflow-hidden border transition-all duration-150 cursor-pointer bg-white/70 ${isSelected
                         ? 'border-[#BA6B77] ring-2 ring-[#BA6B77]/40 shadow-xs'
                         : 'border-[#BA6B77]/20 hover:border-[#BA6B77]/60 hover:opacity-95'
                     }">
-                        ${previewHtml}
-                        ${isSelected ? `
-                            <span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#BA6B77] text-white flex items-center justify-center shadow-xs">
-                                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                            </span>
-                        ` : ''}
-                    </button>
-                `;
+                ${previewHtml}
+                ${isSelected ? `
+                    <span class="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-[#BA6B77] text-white flex items-center justify-center shadow-xs">
+                        <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                ` : ''}
+            </button>
+        `;
             }).join('');
         }
 
@@ -1563,6 +1600,16 @@
                     }`;
             });
 
+            const currentTpl = CARD_TEMPLATES.find(t => t.id === state.cardTemplateId);
+            if (!isTemplateAllowedForMode(currentTpl, mode)) {
+                state.cardTemplateId = 'white';
+                if (state.useDefaultTextColor) {
+                    state.textColorId = getTemplateDefaultColorId('white');
+                }
+                renderPastelColorsGrid();
+            }
+
+            renderCardTemplatesGrid();
             renderFinalCanvas();
         }
 
@@ -1826,9 +1873,15 @@
         }
 
         function renderFinalCanvas() {
-            const tpl = CARD_TEMPLATES.find(t => t.id === state.cardTemplateId) || CARD_TEMPLATES[0];
+            let tpl = CARD_TEMPLATES.find(t => t.id === state.cardTemplateId) || CARD_TEMPLATES[0];
+            if (!isTemplateAllowedForMode(tpl, state.layoutMode)) {
+                tpl = CARD_TEMPLATES[0];
+                state.cardTemplateId = tpl.id;
+            }
             const palette = getActiveTextPalette();
-
+            finalCanvas.parentElement.parentElement.style.width = tpl.frame?.boxW || '';
+            finalCanvas.style.maxHeight = tpl.frame?.maxH || '';
+            if (tpl.frame) { renderFramedCanvas(tpl, palette); return; }
             let canvasW, canvasH;
             const photoW = 640;
             const photoH = 480;
@@ -1930,6 +1983,55 @@
             }
         }
 
+        function renderFramedCanvas(tpl, palette) {
+            const f = tpl.frame;
+            const s = f.outW / f.w;
+            finalCanvas.width = f.outW;
+            finalCanvas.height = Math.round(f.h * s);
+
+            finalCtx.save();
+            finalCtx.scale(s, s); // từ đây dùng toạ độ gốc của file khung
+
+            // vẽ ảnh vào từng ô trước
+            f.holes.forEach((o, i) => {
+                const box = [o.x - 3, o.y - 3, o.w + 6, o.h + 6];
+                const photo = state.capturedImages[i];
+                if (photo) {
+                    drawCoverImage(finalCtx, photo, ...box);
+                } else {
+                    finalCtx.fillStyle = tpl.slotBg;
+                    finalCtx.fillRect(...box);
+                }
+            });
+
+            // rồi đặt khung lên trên
+            const frameImg = templateImageCache[tpl.id];
+            if (frameImg) finalCtx.drawImage(frameImg, 0, 0, f.w, f.h);
+
+            const drawText = (text, [y, size], family) => {
+                finalCtx.font = `700 ${size}px ${family}`;
+                finalCtx.textAlign = 'center';
+                finalCtx.textBaseline = 'middle';
+                finalCtx.lineJoin = 'round';
+                finalCtx.lineWidth = size * 0.16;
+                finalCtx.strokeStyle = isLightHexColor(palette.hex) ? '#5A3239' : '#FFF8F0';
+                finalCtx.strokeText(text, f.w / 2, y, f.maxW);
+                finalCtx.fillStyle = palette.hex;
+                finalCtx.fillText(text, f.w / 2, y, f.maxW);
+            };
+
+            const caption = state.caption.trim();
+            if (caption) drawText(caption, f.caption, '"Caveat", cursive');
+
+            if (state.showDate) {
+                const now = new Date();
+                const d = String(now.getDate()).padStart(2, '0');
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                drawText(`${d}.${m}.${now.getFullYear()} • AUNN PHOTOBOOTH`, f.date, '"Plus Jakarta Sans", sans-serif');
+            }
+
+            finalCtx.restore();
+        }
         // ==========================================
         // 7. DOWNLOAD (MOBILE-SAFE) & TOAST
         // ==========================================
